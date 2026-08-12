@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সার্টিফিকেট তথ্য ফর্ম</title>
+    <!-- SolaimanLipi Font CDN -->
+    <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+    
+    <!-- SweetAlert2 CSS & JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            font-family: 'SolaimanLipi', 'Arial', sans-serif;
+            color: #333;
+        }
+
+        .header-box {
+            max-width: 900px;
+            width: calc(100% - 10px);
+            margin: 15px auto 0 auto;
+            background: #1db273;
+            border: 2px solid #1db273;
+            border-radius: 12px;
+            padding: 15px 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .outer-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-top: 0;
+            margin-bottom: 5px;
+            padding: 0 10px;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            margin-left: 2px;
+            background-color: #ffffff;
+            animation: blink-cursor 0.8s step-end infinite;
+        }
+
+        @keyframes blink-cursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .sub-notice {
+            text-align: center;
+            font-size: 15px;
+            color: #ffffff;
+            font-weight: bold;
+            margin-bottom: 0;
+            padding: 0 10px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: calc(100% - 10px);
+            margin: 10px auto 30px auto;
+            background: #ffffff;
+            border: 2px solid #1db273;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+
+        label {
+            font-size: 15px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        select, input[type="text"], input[type="number"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #1db273;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: 'SolaimanLipi', 'Arial', sans-serif;
+            outline: none;
+        }
+
+        .uppercase-input {
+            text-transform: uppercase;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            border-color: #17945c;
+            box-shadow: 0 0 4px rgba(29,178,115,0.4);
+        }
+
+        .conditional-box {
+            display: none;
+            background: #f8fafc;
+            padding: 10px;
+            border-left: 3px solid #1db273;
+            border-radius: 0 6px 6px 0;
+            margin-top: 5px;
+        }
+
+        .action-btns {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .copy-btn, .wa-btn {
+            flex: 1;
+            color: white;
+            border: none;
+            padding: 12px 5px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'SolaimanLipi', 'Arial', sans-serif;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .copy-btn {
+            background-color: #1db273;
+        }
+
+        .copy-btn:hover {
+            background-color: #17945c;
+        }
+
+        .wa-btn {
+            background-color: #1db273;
+        }
+
+        .wa-btn:hover {
+            background-color: #17945c;
+        }
+
+        .site-footer {
+            text-align: center;
+            font-size: 13px;
+            color: #888;
+            padding: 15px 10px 25px 10px;
+        }
+
+        .photo-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px dashed #ffeeba;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-box">
+    <h2 class="outer-title"><span id="typing-text"></span><span class="typing-cursor">&nbsp;</span></h2>
+    <p class="sub-notice"> সকল তথ্য অবশ্যই সতর্কতার সাথে পূরণ করবেন।</p>
+</div>
+
+<div class="container">
+    <div class="form-grid">
+        
+        <!-- কোন ক্লাসের সার্টিফিকেট -->
+        <div class="form-group">
+            <label> কোন ক্লাসের সার্টিফিকেট: </label>
+            <select id="cert_class" onchange="toggleCustomClass()">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="SSC">এসএসসি (SSC)</option>
+                <option value="HSC">এইচএসসি (HSC)</option>
+                <option value="DIPLOMA">ডিপ্লোমা (Diploma)</option>
+                <option value="BSC">বিএসসি (BSc)</option>
+                <option value="HONOURS">অনার্স (Honours)</option>
+                <option value="MASTERS">মাস্টার্স (Masters)</option>
+                <option value="DEGREE">ডিগ্রি (Degree)</option>
+                <option value="BBA">বিবিএ (BBA)</option>
+                <option value="OTHER">অন্যান্য (Other)</option>
+            </select>
+            <div id="custom_class_box" class="conditional-box">
+                <label> অন্যান্য ক্লাসের নাম লিখুন: </label>
+                <input type="text" id="custom_class_name" class="uppercase-input" placeholder="যেমন: MBA, DHI ইত্যাদি...">
+            </div>
+        </div>
+
+        <!-- কোন বোর্ড থেকে চান -->
+        <div class="form-group">
+            <label> কোন বোর্ড থেকে চান: </label>
+            <select id="cert_board" onchange="toggleGeneralBoard()">
+                <option value="">-- নির্বাচন করুন --</option>
+                <option value="TECHNICAL">টেকনিক্যাল (Technical)</option>
+                <option value="PRIVATE_UNIVERSITY">প্রাইভেট বিশ্ববিদ্যালয় (Private University)</option>
+                <option value="OPEN_UNIVERSITY">ওপেন ইউনিভার্সিটি (Open University)</option>
+                <option value="NATIONAL_UNIVERSITY">ন্যাশনাল ইউনিভার্সিটি (National University)</option>
+                <option value="GENERAL">জেনারেল (General)</option>
+            </select>
+            <div id="general_board_box" class="conditional-box">
+                <label> জেনারেল বোর্ড সিলেক্ট করুন: </label>
+                <select id="general_board_name">
+                    <option value="DHAKA">ঢাকা (Dhaka)</option>
+                    <option value="RAJSHAHI">রাজশাহী (Rajshahi)</option>
+                    <option value="COMILLA">কুমিল্লা (Comilla)</option>
+                    <option value="JESSORE">যশোর (Jessore)</option>
+                    <option value="CHITTAGONG">চট্টগ্রাম (Chittagong)</option>
+                    <option value="BARISAL">বরিশাল (Barisal)</option>
+                    <option value="SYLHET">সিলেট (Sylhet)</option>
+                    <option value="DINAJPUR">দিনাজপুর (Dinajpur)</option>
+                    <option value="MYMENSINGH">ময়মনসিংহ (Mymensingh)</option>
+                    <option value="MADRASAH">মাদ্রাসা (Madrasah)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- নিজের নাম ইংরেজিতে -->
+        <div class="form-group">
+            <label> নিজের নাম (ইংরেজিতে): </label>
+            <input type="text" id="student_name" class="uppercase-input" placeholder="FULL NAME">
+        </div>
+
+        <!-- জন্মতারিখ -->
+        <div class="form-group">
+            <label> জন্মতারিখ: </label>
+            <input type="text" id="dob" class="uppercase-input" placeholder="DD/MM/YYYY">
+        </div>
+
+        <!-- লিঙ্গ -->
+        <div class="form-group">
+            <label> লিঙ্গ: </label>
+            <select id="gender" onchange="toggleCustomGender()">
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
+                <option value="CUSTOM">Custom</option>
+            </select>
+            <div id="custom_gender_box" class="conditional-box">
+                <label> লিঙ্গ লিখুন: </label>
+                <input type="text" id="custom_gender_name" class="uppercase-input" placeholder="যেমন: OTHER ইত্যাদি...">
+            </div>
+        </div>
+
+        <!-- ধর্মের নাম -->
+<div class="form-group">
+            <label> ধর্ম </label>
+            <select id="religion">
+                <option value="Islam"> Islam </option>
+                <option value="Hinduism"> Hinduism </option>
+                <option value="Buddhism"> Buddhism </option>
+                <option value="Christianity"> Christianity </option>
+            </select>
+        </div>
+
+
+
+        <!-- বাবার নাম -->
+        <div class="form-group">
+            <label> বাবার নাম (ইংরেজিতে): </label>
+            <input type="text" id="father_name" class="uppercase-input" placeholder="FATHER'S NAME">
+        </div>
+
+        <!-- মায়ের নাম -->
+        <div class="form-group">
+            <label> মায়ের নাম (ইংরেজিতে): </label>
+            <input type="text" id="mother_name" class="uppercase-input" placeholder="MOTHER'S NAME">
+        </div>
+
+        <!-- পাশের সন -->
+        <div class="form-group">
+            <label> পাশের সন (Passing Year): </label>
+            <input type="number" id="passing_year" placeholder="2018">
+        </div>
+
+        <!-- জিপিএ -->
+        <div class="form-group">
+            <label> জিপিএ (GPA/CGPA): </label>
+            <input type="text" id="gpa" class="uppercase-input" placeholder="5.00">
+        </div>
+
+        <!-- ক্লাস অনুযায়ী বিষয় -->
+        <div class="form-group">
+            <label> ক্লাস অনুযায়ী বিষয় (Group/Subject): </label>
+            <input type="text" id="subject_group" class="uppercase-input" placeholder="SCIENCE / HUMANITIES / CSE / ETC">
+        </div>
+
+        <!-- কলেজের/প্রতিষ্ঠানের নাম -->
+        <div class="form-group">
+            <label> স্কুল/কলেজ/প্রতিষ্ঠানের নাম: </label>
+            <input type="text" id="institute_name" class="uppercase-input" placeholder="INSTITUTE NAME">
+        </div>
+
+        <!-- রক্তের গ্রুপ -->
+        <div class="form-group">
+            <label> রক্তের গ্রুপ: </label>
+            <select id="blood_group">
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+        </div>
+
+        <!-- আইডি কার্ডের নাম্বার -->
+        <div class="form-group">
+            <label> আইডি কার্ডের নাম্বার (NID/Birth Certificate): </label>
+            <input type="text" id="id_card_num" class="uppercase-input" placeholder="NID OR BIRTH REG NO">
+        </div>
+
+        <!-- আগের সার্টিফিকেট থাকলে সেটার রেজিষ্ট্রেশন নাম্বার -->
+        <div class="form-group full-width">
+            <label> আগের সার্টিফিকেট থাকলে রেজিষ্ট্রেশন নাম্বার (Optional): </label>
+            <input type="text" id="reg_number" class="uppercase-input" placeholder="REGISTRATION NUMBER">
+        </div>
+
+        <!-- ফুল ঠিকানা -->
+        <div class="form-group full-width">
+            <label> ফুল ঠিকানা (Full Address): </label>
+            <textarea id="full_address" rows="3" class="uppercase-input" placeholder="VILLAGE, POST, UPAZILA, DISTRICT"></textarea>
+        </div>
+
+    </div>
+
+    <div class="photo-warning">
+                         বিঃ দ্রঃ ফর্ম সাবমিট করার পর অবশ্যই পাসপোর্ট সাইজের ছবি হোয়াটসঅ্যাপে দিবেন।
+    </div>
+
+    <!-- অ্যাকশন বাটনসমূহ -->
+    <div class="action-btns">
+        <button type="button" class="copy-btn" onclick="copyData()">কপি করুন</button>
+        <button type="button" class="wa-btn" onclick="sendToWhatsApp('880 1410-818008')">WhatsApp এ পাঠান</button>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p>&copy; WHYCLAWCITY</p>
+</footer>
+
+<script>
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true
+    });
+
+    // পেজ লোড হওয়ার সময় টাইটেল টাইপরাইটারের মতো টাইপ হবে
+    function typeWriterEffect() {
+        const fullText = "সার্টিফিকেট তৈরির তথ্য ফর্ম";
+        const target = document.getElementById('typing-text');
+        let i = 0;
+        function typeChar() {
+            if (i <= fullText.length) {
+                target.textContent = fullText.substring(0, i);
+                i++;
+                setTimeout(typeChar, 90);
+            }
+        }
+        typeChar();
+    }
+    typeWriterEffect();
+
+    // ইনপুট ফিল্ডে টাইপ করার সাথে সাথেই স্বয়ংক্রিয়ভাবে UPPERCASE হয়ে যাবে
+    // এবং বাংলা লেখা ইনপুট করলে সেটি স্বয়ংক্রিয়ভাবে বাদ দেওয়া হবে (শুধু ইংরেজি লেখা যাবে)
+    function enableAutoUppercase() {
+        const banglaRegex = /[\u0980-\u09FF]/g; // বাংলা ইউনিকোড রেঞ্জ
+        const fields = document.querySelectorAll('.uppercase-input');
+        fields.forEach(function (field) {
+            field.addEventListener('input', function () {
+                const cursorPos = field.selectionStart;
+                const originalValue = field.value;
+                const cleanedValue = originalValue.replace(banglaRegex, '');
+                const removedCount = originalValue.length - cleanedValue.length;
+                const upperValue = cleanedValue.toUpperCase();
+
+                field.value = upperValue;
+
+                if (removedCount > 0) {
+                    Toast.fire({ icon: 'warning', title: 'বাংলা টেক্সট ইনপুট লেখা যাবে না!' });
+                }
+
+                let newCursorPos = (cursorPos !== null ? cursorPos - removedCount : upperValue.length);
+                if (newCursorPos < 0) newCursorPos = 0;
+                if (newCursorPos > upperValue.length) newCursorPos = upperValue.length;
+
+                if (field.setSelectionRange) {
+                    field.setSelectionRange(newCursorPos, newCursorPos);
+                }
+            });
+        });
+    }
+    enableAutoUppercase();
+
+    function toggleCustomClass() {
+        const val = document.getElementById('cert_class').value;
+        document.getElementById('custom_class_box').style.display = (val === 'OTHER') ? 'block' : 'none';
+    }
+
+    function toggleGeneralBoard() {
+        const val = document.getElementById('cert_board').value;
+        document.getElementById('general_board_box').style.display = (val === 'GENERAL') ? 'block' : 'none';
+    }
+
+    function toggleCustomGender() {
+        const val = document.getElementById('gender').value;
+        document.getElementById('custom_gender_box').style.display = (val === 'CUSTOM') ? 'block' : 'none';
+    }
+
+    function validateForm() {
+        const certClass = document.getElementById('cert_class').value;
+        const certBoard = document.getElementById('cert_board').value;
+        const studentName = document.getElementById('student_name').value.trim();
+        const dob = document.getElementById('dob').value.trim();
+        const fatherName = document.getElementById('father_name').value.trim();
+        const motherName = document.getElementById('mother_name').value.trim();
+
+        if (!certClass) {
+            Toast.fire({ icon: 'error', title: 'কোন ক্লাসের সার্টিফিকেট তা নির্বাচন করুন!' });
+            return false;
+        }
+        if (certClass === 'OTHER' && document.getElementById('custom_class_name').value.trim() === '') {
+            Toast.fire({ icon: 'error', title: 'অন্যান্য ক্লাসের নাম লিখুন!' });
+            return false;
+        }
+        if (!certBoard) {
+            Toast.fire({ icon: 'error', title: 'কোন বোর্ড তা নির্বাচন করুন!' });
+            return false;
+        }
+        if (document.getElementById('gender').value === 'CUSTOM' && document.getElementById('custom_gender_name').value.trim() === '') {
+            Toast.fire({ icon: 'error', title: 'লিঙ্গ লিখুন!' });
+            return false;
+        }
+        if (studentName === '') {
+            Toast.fire({ icon: 'error', title: 'নিজের নাম লিখুন!' });
+            return false;
+        }
+        if (dob === '') {
+            Toast.fire({ icon: 'error', title: 'জন্মতারিখ লিখুন!' });
+            return false;
+        }
+        if (fatherName === '') {
+            Toast.fire({ icon: 'error', title: 'বাবার নাম লিখুন!' });
+            return false;
+        }
+        if (motherName === '') {
+            Toast.fire({ icon: 'error', title: 'মায়ের নাম লিখুন!' });
+            return false;
+        }
+
+        return true;
+    }
+
+    function generateFormattedData() {
+        let certClassVal = document.getElementById('cert_class').value;
+        if (certClassVal === 'OTHER') {
+            certClassVal = document.getElementById('custom_class_name').value.trim().toUpperCase();
+        }
+
+        let certBoardVal = document.getElementById('cert_board').value;
+        if (certBoardVal === 'GENERAL') {
+            certBoardVal = "GENERAL (" + document.getElementById('general_board_name').value + ")";
+        }
+
+        const studentName = document.getElementById('student_name').value.trim().toUpperCase();
+        const dob = document.getElementById('dob').value.trim().toUpperCase();
+        let gender = document.getElementById('gender').value;
+        if (gender === 'CUSTOM') {
+            gender = document.getElementById('custom_gender_name').value.trim().toUpperCase();
+        }
+        const religion = document.getElementById('religion').value.trim().toUpperCase() || 'N/A';
+        const fatherName = document.getElementById('father_name').value.trim().toUpperCase();
+        const motherName = document.getElementById('mother_name').value.trim().toUpperCase();
+        const passingYear = document.getElementById('passing_year').value.trim() || 'N/A';
+        const gpa = document.getElementById('gpa').value.trim().toUpperCase() || 'N/A';
+        const subjectGroup = document.getElementById('subject_group').value.trim().toUpperCase() || 'N/A';
+        const instituteName = document.getElementById('institute_name').value.trim().toUpperCase() || 'N/A';
+        const bloodGroup = document.getElementById('blood_group').value;
+        const idCardNum = document.getElementById('id_card_num').value.trim().toUpperCase() || 'N/A';
+        const regNumber = document.getElementById('reg_number').value.trim().toUpperCase() || 'N/A';
+        const fullAddress = document.getElementById('full_address').value.trim().toUpperCase() || 'N/A';
+
+        let output = "`--------সার্টিফিকেট তৈরির তথ্য তালিকা--------` \n\n";
+        output += `� \`ক্লাসঃ\` ${certClassVal}\n`;
+        output += `� \`বোর্ড/বিশ্ববিদ্যালয়ঃ\` ${certBoardVal}\n`;
+        output += `� \`নামঃ\` ${studentName}\n`;
+        output += `� \`জন্মতারিখঃ\` ${dob}\n`;
+        output += `� \`লিঙ্গঃ\` ${gender}\n`;
+        output += `� \`ধর্মঃ\` ${religion}\n`;
+        output += `� \`বাবার নামঃ\` ${fatherName}\n`;
+        output += `� \`মায়ের নামঃ\` ${motherName}\n`;
+        output += `� \`পাশের সনঃ\` ${passingYear}\n`;
+        output += `� \`জিপিএ/সিজিপিএঃ\` ${gpa}\n`;
+        output += `� \`বিষয়/গ্রুপঃ\` ${subjectGroup}\n`;
+        output += `� \`ইনস্টিটিউটঃ\` ${instituteName}\n`;
+        output += `� \`রক্তের গ্রুপঃ\` ${bloodGroup}\n`;
+        output += `� \`আইডি কার্ড নংঃ\` ${idCardNum}\n`;
+        output += `� \`রেজিষ্ট্রেশন নংঃ\` ${regNumber}\n`;
+        output += `� \`ঠিকানাঃ\` ${fullAddress}\n\n`;
+        output += `� \`নোটঃ\` পাসপোর্ট সাইজের ছবি সাথে যুক্ত করে পাঠানো হবে।`;
+
+        return output;
+    }
+
+    function copyData() {
+        if (!validateForm()) return;
+
+        const text = generateFormattedData();
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(() => {
+                Toast.fire({ icon: 'success', title: 'তথ্য সফলভাবে কপি হয়েছে!' });
+            }).catch(() => {
+                fallbackCopy(text);
+            });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+            const success = document.execCommand('copy');
+            Toast.fire(success
+                ? { icon: 'success', title: 'তথ্য সফলভাবে কপি হয়েছে!' }
+                : { icon: 'error', title: 'কপি করতে সমস্যা হয়েছে!' });
+        } catch (err) {
+            Toast.fire({ icon: 'error', title: 'কপি করতে সমস্যা হয়েছে!' });
+        }
+        document.body.removeChild(textarea);
+    }
+
+    function sendToWhatsApp(phoneNum) {
+        if (!validateForm()) return;
+
+        const cleanPhoneNum = phoneNum.replace(/[^0-9]/g, '');
+        const text = generateFormattedData();
+        const encodedText = encodeURIComponent(text);
+        
+        const waUrl = `https://wa.me/${cleanPhoneNum}?text=${encodedText}`;
+        window.open(waUrl, '_blank');
+    }
+</script>
+</body>
+</html>
